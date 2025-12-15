@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terence Mabvuto Mumba | Portfolio</title>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- THEME COLORS -->
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --accent-color: #22c55e;
+            --bg-main:Gray;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b;
+        }
+
+        /* =====================
+           GLOBAL STYLES
+        ===================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+        h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; }
+        section { padding: 90px 20px; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* =====================
+           NAVBAR
+        ===================== */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(2,6,23,0.95); backdrop-filter: blur(10px);
+        }
+        .navbar {
+            max-width: 1200px; margin: auto; padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--accent-color); }
+        .nav-links { list-style: none; display: flex; gap: 25px; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 600; }
+        .nav-links a:hover { color: var(--accent-color); }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+        .overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+            opacity: 0; pointer-events: none; transition: 0.3s;
+        }
+        .overlay.active { opacity: 1; pointer-events: all; }
+
+        /* =====================
+           HOME
+        ===================== */
+        .home {
+            min-height: 100vh; display: flex; align-items: center;
+            justify-content: center; text-align: center;
+        }
+        .home-content { max-width: 800px; }
+        .home h1 { font-size: 3rem; margin-bottom: 20px; }
+        .home p { color: var(--text-muted); margin-bottom: 35px; }
+        .btn {
+            background: var(--accent-color); color: gray;
+            padding: 14px 30px; border-radius: 30px;
+            text-decoration: none; font-weight: 700;
+        }
+
+        /* =====================
+           ABOUT
+        ===================== */
+        .about-container {
+            max-width: 1200px; margin: auto;
+            display: grid; grid-template-columns: 1fr 2fr;
+            gap: 50px; align-items: center;
+        }
+        .profile-pic img { width: 50%; border-radius: 20px; }
+        .about-text p { color: var(--text-muted); margin-top: 15px; }
+
+        /* =====================
+           SKILLS
+        ===================== */
+        .skills-list {
+            max-width: 900px; margin: auto;
+            display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 15px;
+        }
+        .skills-list li {
+            background: #020617; padding: 15px 20px;
+            border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* =====================
+           CARDS
+        ===================== */
+        .job,.project-card,.edu-card {
+            background: #020617; border: 1px solid rgba(255,255,255,0.06);
+            padding: 30px; border-radius: 18px;
+            max-width: 1000px; margin: 40px auto 0;
+        }
+        .projects-container {
+            max-width: 1200px; margin: 60px auto 0;
+            display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 30px;
+        }
+
+        /* =====================
+           CONTACT
+        ===================== */
+        .contact-container {
+            max-width: 1000px; margin: auto;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+        }
+        input,textarea {
+            width: 100%; padding: 14px; margin-bottom: 15px;
+            border-radius: 10px; border: none; background:Gray color: #fff;
+        }
+        .contact-btn {
+            background: var(--accent-color); padding: 14px;
+            width: 100%; border-radius: 25px; font-weight: 700; border: none;
+        }
+
+        /* =====================
+           FOOTER
+        ===================== */
+        footer { background:Black; padding: 40px 20px; text-align: center; }
+        footer p { color: var(--text-muted); }
+
+        /* =====================
+           RESPONSIVE
+        ===================== */
+        @media(max-width:768px){
+            .nav-links{
+                position: fixed; right: -100%; top:0; height:100vh; width:260px;
+                background:White; flex-direction:column; padding:100px 30px;
+                transition:0.3s;
+            }
+            .nav-links.active{ right:0; }
+            .menu-icon{ display:block; }
+            .about-container,.contact-container{ grid-template-columns:1fr; }
+            .home h1{ font-size:2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">Terence Mumba</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#design">Design</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-icon" id="menuIcon">☰</div>
+    </nav>
+</header>
+<div class="overlay" id="overlay"></div>
+
+<section class="home reveal" id="home">
+    <div class="home-content">
+         <h1>Welcome To My Portfolio</h1>
+    
+        <p>I am <strong>Terence Mabvuto Mumba</strong>, a Certified IT & ATM Engineer with over five years
+            of experience in ATM/POS systems, IT infrastructure support, and cybersecurity.
+            Also a <strong>Graphics Designer</strong>, delivering secure systems and impactful visual designs.</p>
+        <br> <br>
+        <a href="#contact" class="btn">Ask Me</a>
+    </div>
+</section>
+
+<section class="about reveal" id="about">
+    <div class="about-container">
+        <div class="profile-pic reveal">
+            <img src="Terry.jpg" alt="Terence Mumba">
+        </div>
+        <div class="about-text reveal">
+            <br>
+            <h2>About Me</h2>
+            <p>I am an IT professional with hands-on experience in ATM support, system maintenance, troubleshooting, and graphic design. And
+            Am a member of ICTAZ</p>
+        </div>
+    </div>
+</section>
+<section class="skills reveal" id="skills">
+    <h2 style="text-align:center; margin-bottom:40px;">Core Skills</h2>
+    <ul class="skills-list">
+        <li>ATM Maintenance (NCR)</li>
+         <li>POS Maintenance (Pax,Verifone)</li>
+        <li>IT & Hardware Support</li>
+        <li>Networking Basics</li>
+        <li>Cybersecurity Fundamentals</li>
+        <li>Graphic Design</li>
+    </ul>
+</section>
+
+<section class="services reveal" id="services">
+    <h2 style="text-align:center;">IT Services</h2>
+    <div class="projects-container">
+        <div class="project-card">ATM Technical Support</div>
+        <div class="project-card">POS Technical Support</div>
+        <div class="project-card">IT Support Services</div>
+        <div class="project-card">Preventive Maintenance</div>
+    </div>
+</section>
+
+<section class="services reveal" id="design">
+    <h2 style="text-align:center;">Graphic Design</h2>
+    <div class="projects-container">
+        <div class="project-card">Posters & Flyers</div>
+        <div class="project-card">Brand Identity</div>
+        <div class="project-card"> Company logos</div>
+        <div class="project-card">Business cards</div>
+        <div class="project-card">Business Certificate</div>
+        <div class="project-card">Social Media Graphics</div>
+        <div class="project-card">Video Ads & Video Animation</div>
+    </div>
+</section>
+
+<section class="contact reveal" id="contact">
+    <h2 style="text-align:center;">Contact Me</h2> <br>
+    <div class="contact-container">
+        <div>
+            <p>Email: terry@outlook.com</p>
+            <p>Github: github.com/Terrymumba</p>
+            <p>Phone: +260 972220487 | +260 965283718</p>
+			<p>Location: Kabwe,Zambia </p>
+        </div>
+        <div>
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Your Email">
+            <textarea rows="5" placeholder="Message"></textarea>
+            <button class="contact-btn">Send Message</button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Cyber~TMSolutions. All Rights Reserved.</p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+    const menuIcon = document.getElementById('menuIcon');
+    const navLinks = document.getElementById('navLinks');
+    const overlay = document.getElementById('overlay');
+
+    menuIcon.onclick = () => {
+        navLinks.classList.toggle('active');
+        overlay.classList.toggle('active');
+    };
+    overlay.onclick = () => {
+        navLinks.classList.remove('active');
+        overlay.classList.remove('active');
+    };
+
+    const reveals = document.querySelectorAll('.reveal');
+    function revealOnScroll() {
+        reveals.forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+                el.classList.add('active');
+            }
+        });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+</script>
+
+</body>
+</html>
